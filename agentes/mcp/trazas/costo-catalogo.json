@@ -1,0 +1,35 @@
+{
+ "v1": {
+  "servidor": "v1 (E2, 5 herramientas)",
+  "herramientas": 5,
+  "tokens_listado": 1654,
+  "tokens_al_modelo": 781,
+  "por_herramienta": {
+   "listar_sensores": 125,
+   "lecturas_sensor": 155,
+   "resumen_diario": 157,
+   "alertas_activas": 132,
+   "registrar_incidencia_sensor": 209
+  }
+ },
+ "v2": {
+  "servidor": "v2 (E6, 4 herramientas + recurso sensores)",
+  "herramientas": 4,
+  "tokens_listado": 1172,
+  "tokens_al_modelo": 553,
+  "por_herramienta": {
+   "lecturas_sensor": 129,
+   "resumen_diario": 130,
+   "alertas_activas": 113,
+   "registrar_incidencia_sensor": 179
+  }
+ },
+ "bytes_respuesta_lecturas_sensor": {
+  "v1": [
+   3518
+  ],
+  "v2": [
+   1139
+  ]
+ }
+}

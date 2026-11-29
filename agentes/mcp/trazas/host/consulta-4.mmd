@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    participant H as Claude Code (host)
+    participant S as Servidor airemisti (stdio)
+    H->>S: server/discover
+    S-->>H: versiones y capacidades [664.36 ms]
+    H->>S: server/discover
+    S-->>H: versiones y capacidades [1.53 ms]
+    H->>S: prompts/list
+    S-->>H: resultado (847 bytes) [2.35 ms]
+    H->>S: resources/list
+    S-->>H: resultado (615 bytes) [5.21 ms]
+    H->>S: tools/list
+    S-->>H: 5 herramientas [7.2 ms]
+    H->>S: prompts/get
+    S-->>H: resultado (709 bytes) [5.56 ms]
+    H->>S: tools/call resumen_diario(dia=2026-11-21)
+    S-->>H: resultado (2708 bytes) [11.06 ms]
+    H->>S: tools/call listar_sensores()
+    S-->>H: resultado (2272 bytes) [4.04 ms]
+    H->>S: tools/call lecturas_sensor(codigo=AQP-03, dia=2026-11-21)
+    S-->>H: resultado (3518 bytes) [3.26 ms]
+    H->>S: tools/call alertas_activas(momento=2026-11-21T16:30)
+    S-->>H: resultado (461 bytes) [6.37 ms]

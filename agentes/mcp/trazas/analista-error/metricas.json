@@ -1,0 +1,31 @@
+{
+ "mensajes": 12,
+ "bytes": 13052,
+ "latencia_ms_por_metodo": {
+  "server/discover": {
+   "llamadas": 1,
+   "media": 670.78,
+   "max": 670.78
+  },
+  "tools/list": {
+   "llamadas": 1,
+   "media": 3.3,
+   "max": 3.3
+  },
+  "tools/call": {
+   "llamadas": 4,
+   "media": 5.61,
+   "max": 10.77
+  }
+ },
+ "tokens_catalogo_total": 1651,
+ "tokens_por_herramienta": {
+  "listar_sensores": 213,
+  "lecturas_sensor": 387,
+  "resumen_diario": 422,
+  "alertas_activas": 325,
+  "registrar_incidencia_sensor": 304
+ },
+ "errores_de_negocio": 1,
+ "errores_json_rpc": 0
+}

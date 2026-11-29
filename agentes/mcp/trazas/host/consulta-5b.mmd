@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    participant H as Claude Code (host)
+    participant S as Servidor airemisti (stdio)
+    H->>S: server/discover
+    S-->>H: versiones y capacidades [560.31 ms]
+    H->>S: server/discover
+    S-->>H: versiones y capacidades [1.61 ms]
+    H->>S: prompts/list
+    S-->>H: resultado (847 bytes) [2.49 ms]
+    H->>S: resources/list
+    S-->>H: resultado (615 bytes) [6.52 ms]
+    H->>S: tools/list
+    S-->>H: 5 herramientas [8.76 ms]
+    H->>S: tools/call listar_sensores(distrito=yanahuara)
+    S-->>H: resultado (716 bytes) [3.41 ms]
+    H->>S: tools/call lecturas_sensor(codigo=AQP-06, dia=2026-11-21)
+    S-->>H: resultado (3510 bytes) [4.81 ms]
+    H->>S: tools/call registrar_incidencia_sensor(codigo=AQP-06, titulo=…, descripcion=…)
+    S-->>H: resultado (313 bytes) [2.98 ms]
