@@ -29,6 +29,11 @@ jobs:
         run: |
           pytest -v pruebas_agente
           python orquestador.py --issue 01 --modo unico
+      - name: Servidor MCP (Lab 11)
+        run: |
+          pip install "mcp>=2"
+          pytest -v agentes/mcp/pruebas
+          python agentes/mcp/cliente/auditar.py agentes/mcp/servidor_mcp/airemisti_mcp.py
       - name: Complejidad máxima 10 en todo src (sin la versión antes)
         run: |
           radon cc -s -a src -e "*/antes/*"
