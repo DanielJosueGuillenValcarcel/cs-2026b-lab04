@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "airemisti": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["${workspaceFolder}/agentes/mcp/servidor_mcp/airemisti_mcp.py"]
+    }
+  }
+}
