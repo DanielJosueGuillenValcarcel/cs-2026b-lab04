@@ -43,7 +43,7 @@ conecta** a ningún host. El archivo es ficticio y no tiene red ni lee archivos.
 | Rutas seguras en recursos: solo `\d{3}` y el SDK bloquea `..` | ✅ | `test_recurso_plantilla_acepta_numeros_y_rechaza_rutas`, captura 4 de Inspector |
 | La ruta de escritura la decide el servidor, no el modelo | ✅ | `INC-NN.md` dentro de `INCIDENCIAS` |
 | Sin secretos en código ni en la configuración del host | ✅ | `.mcp.json` solo tiene comando y argumentos; datos ficticios |
-| Aprobación humana de la escritura | ✅ | Política del agente (`requieren_aprobacion` + `--aprobar`), permiso del host (consulta 5a/5b) |
+| Aprobación humana de la escritura | ✅ | Política del agente (`requieren_aprobacion` + `--aprobar`), permiso del host (consulta 5a/5b), confirmación en el propio servidor (Reto B) |
 | Anotaciones en todas las herramientas | ✅ | `test_catalogo_estable_y_documentado` |
 | Datos tratados como datos (inyección indirecta) | ✅ | `instructions` del servidor y `test_prompt_del_lab09_trata_los_datos_como_datos` |
 | Transporte | ✅ | stdio local, sin puerto abierto; HTTP no se habilita en este laboratorio |

@@ -31,6 +31,8 @@ Las herramientas de solo lectura se permitieron con `--allowedTools`; la de escr
   y el diagrama `trazas/host/consulta-5b.png`.
 - **Hallazgo de datos:** en las consultas 4 y 5 el host notó que AQP-06 figura en MANTENIMIENTO y aun así reporta 24
   lecturas el 21/11. Es una inconsistencia real de `datos.py` y fue la base de la incidencia de prueba.
+- **Permiso:** la aprobación la da el host, no el servidor. Por eso el Reto B hace que la propia herramienta pida
+  confirmación (`reto/confirmar_mcp.py`).
 
 ## Repetición con el catálogo optimizado (E6)
 
