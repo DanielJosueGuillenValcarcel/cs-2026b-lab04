@@ -68,6 +68,7 @@ flowchart TB
 - [ADR-007: Cola amplia en Mosquitto y acuse de aplicación](docs/architecture/adr/007-cola-amplia-y-acuse-de-aplicacion.md)
 - [ADR-008: Credenciales por sensor y ACL con patrón](docs/architecture/adr/008-credenciales-por-sensor-y-acl-con-patron.md)
 - [ADR-010: Arquitectura del sistema agéntico para corregir issues](docs/architecture/adr/010-sistema-agentico.md)
+- [ADR-011: Exposición del sistema mediante MCP](docs/architecture/adr/011-servidor-mcp.md)
 
 ## Diseño UML (Lab 05)
 Diseño detallado de la historia crítica [HU-03: ingesta de una lectura y emisión de alerta](docs/design/historia.md), coherente con el ADR-001.
@@ -414,6 +415,51 @@ python orquestador.py --issue 01 --modo unico --aprobar # E6: aprobar la edició
 ```
 
 Bitácora: [agentes/bitacora-ia.md](agentes/bitacora-ia.md).
+
+## Servidor MCP (Lab 11)
+
+AireMisti IoT se expone a cualquier host compatible con el Model Context Protocol mediante [`agentes/mcp/servidor_mcp/airemisti_mcp.py`](agentes/mcp/servidor_mcp/airemisti_mcp.py) (SDK oficial `mcp>=2`, protocolo 2026-07-28, transporte stdio). Las herramientas llaman al código de `src/`; los datos de [`datos.py`](agentes/mcp/servidor_mcp/datos.py) son ficticios.
+
+### Catálogo
+| Primitiva | Nombre | Escribe | Qué hace |
+|---|---|:---:|---|
+| Herramienta | `lecturas_sensor(codigo, dia)` | No | Lecturas horarias de PM10 y PM2.5 sin duplicados |
+| Herramienta | `resumen_diario(dia, distrito)` | No | RF-05 por sensor: promedios, lecturas en alerta y ECA de 24 h (salida estructurada) |
+| Herramienta | `alertas_activas(momento)` | No | RF-04: alertas vigentes por distrito con la regla de `monitoreo` |
+| Herramienta | `registrar_incidencia_sensor(codigo, titulo, descripcion)` | **Sí** | Crea `INC-NN.md` para el técnico; nunca modifica ni borra |
+| Recurso | `airemisti://sensores`, `airemisti://umbrales`, `airemisti://drivers` | No | Datos estables que adjunta la aplicación |
+| Plantilla | `airemisti://adr/{numero}` | No | ADR por número de 3 dígitos; rechaza rutas |
+| Prompt | `boletin_diario(dia)`, `explicar_alerta(...)` | No | Boletín para la Municipalidad y prompt v3 del Lab 09 |
+
+### Conectarlo a un host
+- **Claude Code:** el archivo [`.mcp.json`](.mcp.json) de la raíz ya lo registra; al abrir el repositorio aparece el servidor `airemisti` y el prompt `/mcp__airemisti__boletin_diario`.
+- **VS Code con Copilot:** [`.vscode/mcp.json`](.vscode/mcp.json), modo agente.
+- **MCP Inspector:** `npx @modelcontextprotocol/inspector python agentes/mcp/servidor_mcp/airemisti_mcp.py`.
+
+La herramienta de escritura no se permite de forma automática: el host pide permiso (consultas 5a y 5b de [uso-en-host.md](agentes/mcp/uso-en-host.md)).
+
+### Diagrama de secuencia (agente del Lab 10 vía MCP)
+![Secuencia JSON-RPC del agente analista](agentes/mcp/trazas/analista/secuencia.png)
+
+| Documento | Contenido |
+|---|---|
+| [Catálogo](agentes/mcp/diseno/catalogo-mcp.md) | E1: qué se expone, con qué primitiva y por qué la escritura no causa daño irreversible |
+| [Inspector](agentes/mcp/pruebas/inspector.md) | E3: catálogo, llamada correcta, error y ruta rechazada |
+| [Uso en host](agentes/mcp/uso-en-host.md) | E5: 5 consultas en Claude Code, permiso denegado y aprobado |
+| [Protocolo](agentes/mcp/protocolo.md) | E6: diagrama, métricas, ciclo de vida y catálogo −29 % de tokens |
+| [Seguridad](agentes/mcp/seguridad.md) | E7: auditoría, reglas R6 y R7 y lista de verificación |
+| [Bitácora](agentes/mcp/bitacora-ia.md) | E7: interacciones con el asistente |
+
+```bash
+pip install "mcp>=2"
+pytest agentes/mcp/pruebas                                  # 26 pruebas de contrato, auditor y reto, sin LLM ni red
+python agentes/mcp/cliente/explorar.py                      # catálogo y pruebas de uso, como un host
+cd agentes && python mcp/analista.py --aprobar              # E4: agente del Lab 10 vía MCP con aprobación (s/n)
+python mcp/cliente/traza_mcp.py mcp/trazas/analista         # diagrama Mermaid y métricas
+python mcp/cliente/auditar.py mcp/servidor_mcp/airemisti_mcp.py mcp/terceros/clima_mcp.py
+```
+
+**Reto B (MRTR):** [`reto/confirmar_mcp.py`](agentes/mcp/reto/confirmar_mcp.py) hace que la escritura pida confirmación al usuario con un resultado `input_required` antes de crear el archivo; si el usuario rechaza, no se escribe nada (`test_reto_confirmacion.py`, tráfico en `trazas/reto-mrtr.jsonl`).
 
 ## Reflexión sobre el uso de la IA
 La IA aceleró la exploración: en minutos generó tres alternativas, los borradores de los diagramas y de los ADR, y su papel de "abogado del diablo" nos mostró riesgos que no habíamos considerado, como la pérdida de mensajes si el broker se reinicia.

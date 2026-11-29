@@ -73,3 +73,12 @@ Cambios aplicados en v2:
 menos, porque leyó el recurso de sensores en lugar de pedir lecturas para confirmar ubicaciones. Además, Claude Code
 carga las herramientas con `ToolSearch` bajo demanda, lo que reduce aún más el costo: solo las elegidas entran al
 contexto.
+
+## 5. Reto B: varias vueltas (MRTR)
+
+`trazas/reto-mrtr.jsonl` muestra la misma petición `tools/call` en dos rondas, sin sesión:
+
+1. `tools/call registrar_incidencia_confirmada(...)` → resultado con `inputRequests` (`elicitation/create`:
+   "¿Crear la incidencia … para AQP-03?") y un `requestState` opaco.
+2. El cliente repite `tools/call` con `inputResponses` (`accept`, `confirmar: true`) y el mismo `requestState` →
+   `resultType: complete`, "Creada INC-01.md".
