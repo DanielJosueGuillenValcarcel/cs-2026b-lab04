@@ -17,6 +17,8 @@ class Politica:
     rutas_protegidas: tuple = ("tests/",)          # el agente no puede "arreglar" las pruebas para que pasen
     max_pasos: int = 15
     aprobar_edicion = None                          # función opcional: humano en el circuito (human-in-the-loop)
+    requieren_aprobacion: set = field(default_factory=set)   # Lab 11: herramientas que escriben (de las anotaciones MCP)
+    aprobar_escritura = None                        # función (accion, args) -> bool; sin ella, la escritura se bloquea
 
     def evaluar(self, accion: str, args: dict, paso: int) -> Decision:
         if paso > self.max_pasos:
@@ -33,7 +35,24 @@ class Politica:
                 return Decision(False, f"Ruta protegida: {ruta}")
             if self.aprobar_edicion and not self.aprobar_edicion(args):
                 return Decision(False, "El revisor humano rechazó la edición")
+        if accion in self.requieren_aprobacion:
+            if self.aprobar_escritura is None:
+                return Decision(False, f"{accion} escribe y requiere aprobación humana")
+            if not self.aprobar_escritura(accion, args):
+                return Decision(False, f"El revisor humano rechazó {accion}")
         return Decision(True)
+
+
+def aprobar_escritura_por_consola(accion: str, args: dict, entrada=input, salida=print) -> bool:
+    """Lab 11: el humano aprueba cada llamada a una herramienta MCP que escribe."""
+    salida(f"\n¿Aprobar {accion}?")
+    for clave, valor in args.items():
+        salida(f"  {clave}: {valor}")
+    while True:
+        respuesta = entrada("Responda s o n: ").strip().lower()
+        if respuesta in ("s", "n"):
+            return respuesta == "s"
+        salida("Respuesta no válida: escriba solo 's' (sí) o 'n' (no).")
 
 
 def aprobar_por_consola(args: dict, entrada=input, salida=print) -> bool:
