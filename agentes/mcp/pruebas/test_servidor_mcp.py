@@ -12,7 +12,7 @@ from mcp import Client
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "servidor_mcp"))
 import airemisti_mcp as srv  # noqa: E402
 
-CATALOGO = ["listar_sensores", "lecturas_sensor", "resumen_diario", "alertas_activas", "registrar_incidencia_sensor"]
+CATALOGO = ["lecturas_sensor", "resumen_diario", "alertas_activas", "registrar_incidencia_sensor"]
 
 
 def correr(coro_fn):
@@ -58,10 +58,10 @@ def test_resumen_diario_devuelve_salida_estructurada():
 
 
 def test_lecturas_sin_duplicados_y_sin_pm25_cuando_falta_el_canal():
-    r = llamar("lecturas_sensor", {"codigo": "aqp-05", "dia": "2026-11-21"}).structured_content
-    assert r["duplicados_descartados"] == 3 and len(r["lecturas"]) == 24
-    r = llamar("lecturas_sensor", {"codigo": "AQP-08", "dia": "2026-11-20"}).structured_content
-    assert all(l["pm25"] is None for l in r["lecturas"])
+    lineas = texto(llamar("lecturas_sensor", {"codigo": "aqp-05", "dia": "2026-11-21"})).splitlines()
+    assert "duplicados descartados: 3" in lineas[0] and len(lineas) == 25
+    lineas = texto(llamar("lecturas_sensor", {"codigo": "AQP-08", "dia": "2026-11-20"})).splitlines()[1:]
+    assert all(l.endswith(" -") for l in lineas)
 
 
 def test_alertas_activas_reutiliza_la_regla_del_dominio():
@@ -75,7 +75,7 @@ def test_alertas_activas_reutiliza_la_regla_del_dominio():
     ("lecturas_sensor", {"codigo": "AQP-01", "dia": "21/11/2026"}, "AAAA-MM-DD"),
     ("alertas_activas", {"momento": "2026-11-21 15:30"}, "AAAA-MM-DDTHH:MM"),
     ("resumen_diario", {"dia": "2026-12-01"}, "Hay datos del 2026-11-20 al 2026-11-22"),
-    ("listar_sensores", {"distrito": "Miraflores"}, "Distritos válidos"),
+    ("resumen_diario", {"dia": "2026-11-21", "distrito": "Miraflores"}, "Distritos válidos"),
 ])
 def test_errores_de_entrada_explican_como_corregir(nombre, args, pista):
     r = llamar(nombre, args)
@@ -109,6 +109,13 @@ def test_recurso_plantilla_acepta_numeros_y_rechaza_rutas():
     for malo in ("airemisti://adr/../../secretos", "airemisti://adr/1", "airemisti://adr/999"):
         with pytest.raises(Exception):
             correr(lambda c, u=malo: c.read_resource(u))
+
+
+def test_sensores_es_un_recurso_y_no_una_herramienta():
+    uris = [str(r.uri) for r in correr(lambda c: c.list_resources()).resources]
+    assert "airemisti://sensores" in uris
+    txt = correr(lambda c: c.read_resource("airemisti://sensores")).contents[0].text
+    assert txt.count("| AQP-") == 8 and "| AQP-06 | Yanahuara | Av. Bolognesi | MANTENIMIENTO |" in txt
 
 
 def test_umbrales_salen_del_codigo_de_dominio():

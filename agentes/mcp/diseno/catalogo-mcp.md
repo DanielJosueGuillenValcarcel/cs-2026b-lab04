@@ -41,3 +41,8 @@ borrado de lecturas ni el envío de alertas por Telegram. Son acciones con efect
 4. No toca `src/`, lecturas, sensores ni sistemas externos; un archivo de más se borra a mano.
 5. Está anotada `readOnlyHint=false`, `destructiveHint=false`, `idempotentHint=false`: el host y la política del
    agente piden aprobación humana antes de llamarla.
+
+## Revisión de E6
+
+Tras medir el costo del catálogo (`protocolo.md`), `listar_sensores` pasó a ser el recurso `airemisti://sensores`:
+el registro de sensores cambia pocas veces, así que es un dato, no una acción. Quedan 4 herramientas.

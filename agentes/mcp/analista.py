@@ -8,6 +8,10 @@ Uso (desde agentes/):
   python mcp/analista.py --aprobar            igual, pero un integrante aprueba la escritura en la consola (s/n)
   python mcp/analista.py --modelo interactivo copia el contexto a su asistente de IA y graba las decisiones
   python mcp/analista.py --corrida analista-error   E4: error de una herramienta que el agente corrige solo
+  python mcp/analista.py --catalogo v2 --modelo interactivo   nueva corrida con el catálogo optimizado (E6)
+
+Las trayectorias de E4 se grabaron con el catálogo v1 (servidor_mcp/airemisti_mcp_v1.py, 5 herramientas); por eso
+se reproducen con ese servidor por defecto. El servidor vigente es airemisti_mcp.py (v2).
 """
 import argparse
 import json
@@ -35,6 +39,7 @@ CONSULTAS = {
     "analista-error": ("¿Qué alertas de calidad del aire estaban activas en Arequipa el sábado 21/11/2026 a las 15:30 "
                        "y qué sensor las originó?"),
 }
+SERVIDORES = {"v1": "airemisti_mcp_v1.py", "v2": "airemisti_mcp.py"}
 PROTOCOLO = ('Responde SOLO con un objeto JSON en una línea, con una de estas dos formas:\n'
              '{"pensamiento": "...", "accion": "<herramienta>", "args": {...}}\n'
              '{"pensamiento": "...", "final": "<respuesta>"}')
@@ -62,6 +67,7 @@ def main():
     ap.add_argument("--modelo", choices=["grabado", "interactivo"], default="grabado")
     ap.add_argument("--aprobar", action="store_true", help="aprobar la escritura en la consola")
     ap.add_argument("--corrida", choices=sorted(CONSULTAS), default="analista")
+    ap.add_argument("--catalogo", choices=sorted(SERVIDORES), default="v1")
     a = ap.parse_args()
     tray, traza = MCP / "trayectorias" / a.corrida, MCP / "trazas" / a.corrida
     tray.mkdir(parents=True, exist_ok=True)
@@ -71,7 +77,7 @@ def main():
     servidor = StdioServerParameters(
         command=sys.executable,
         args=[str(MCP / "cliente" / "espia.py"), str(traza / "mcp_trafico.jsonl"), "--",
-              sys.executable, str(MCP / "servidor_mcp" / "airemisti_mcp.py")],
+              sys.executable, str(MCP / "servidor_mcp" / SERVIDORES[a.catalogo])],
         env={**os.environ, "AIREMISTI_INCIDENCIAS": str(incidencias)})
     h = HerramientasMCP(servidor)
     politica = Politica(herramientas_permitidas=set(h.catalogo()), max_pasos=10,

@@ -31,3 +31,12 @@ Las herramientas de solo lectura se permitieron con `--allowedTools`; la de escr
   y el diagrama `trazas/host/consulta-5b.png`.
 - **Hallazgo de datos:** en las consultas 4 y 5 el host notó que AQP-06 figura en MANTENIMIENTO y aun así reporta 24
   lecturas el 21/11. Es una inconsistencia real de `datos.py` y fue la base de la incidencia de prueba.
+
+## Repetición con el catálogo optimizado (E6)
+
+| # | Herramientas elegidas con v2 | ¿Correcto? |
+|---|---|---|
+| 1 | Leyó el recurso `airemisti://sensores` (`ReadMcpResourceTool`) | Sí, mismo resultado y sin herramienta. |
+| 2 | `resumen_diario` + recurso `airemisti://sensores` | Sí, y sin las dos llamadas de más a `lecturas_sensor`. |
+| 3 | `alertas_activas` | Sí. |
+| 5* | `lecturas_sensor(AQP-05)` + `resumen_diario` para "¿se descartaron duplicados de AQP-05 el 21/11?" | Sí: 3 duplicados. No afirmó la causa (corte de red) porque la herramienta no la da. |

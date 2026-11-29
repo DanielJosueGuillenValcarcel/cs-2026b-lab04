@@ -1,0 +1,14 @@
+sequenceDiagram
+    autonumber
+    participant H as Agente analista (host)
+    participant S as Servidor airemisti (stdio)
+    H->>S: server/discover
+    S-->>H: versiones y capacidades [586.58 ms]
+    H->>S: tools/list
+    S-->>H: 5 herramientas [2.9 ms]
+    H->>S: tools/call resumen_diario(dia=2026-11-21, distrito=cerro colorado)
+    S-->>H: resultado (908 bytes) [4.19 ms]
+    H->>S: tools/call lecturas_sensor(codigo=AQP-03, dia=2026-11-21)
+    S-->>H: resultado (3518 bytes) [3.97 ms]
+    H->>S: tools/call registrar_incidencia_sensor(codigo=AQP-03, titulo=…, descripcion=…)
+    S-->>H: resultado (345 bytes) [2.77 ms]

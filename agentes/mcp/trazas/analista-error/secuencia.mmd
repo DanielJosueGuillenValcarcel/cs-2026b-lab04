@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    participant H as Agente analista (host)
+    participant S as Servidor airemisti (stdio)
+    H->>S: server/discover
+    S-->>H: versiones y capacidades [670.78 ms]
+    H->>S: tools/list
+    S-->>H: 5 herramientas [3.3 ms]
+    H->>S: tools/call alertas_activas(momento=21/11/2026 15:30)
+    S--xH: isError: Momento inválido '21/11/2026 15:30' [4.79 ms]
+    H->>S: tools/call alertas_activas(momento=2026-11-21T15:30)
+    S-->>H: resultado (461 bytes) [10.77 ms]
+    H->>S: tools/call listar_sensores(distrito=cerro colorado)
+    S-->>H: resultado (746 bytes) [2.42 ms]
+    H->>S: tools/call lecturas_sensor(codigo=AQP-03, dia=2026-11-21)
+    S-->>H: resultado (3518 bytes) [4.45 ms]
