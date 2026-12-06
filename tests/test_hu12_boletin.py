@@ -1,3 +1,4 @@
+
 """HU-12: boletín diario de calidad del aire (specs/hu-12/spec.md). Escritas antes del código (T1).
 
 MODULO permite correr las mismas pruebas contra un borrador:  MODULO=borrador_ia.boletin_v0 pytest tests/test_hu12_boletin.py
@@ -45,7 +46,7 @@ def test_mediciones_repetidas_cuentan_una_vez():
     pico = Medicion("AQP-03", datetime(2026, 12, 3, 10), Decimal("400"), Decimal("30"))
     medidas = [m for m in medidas if m.medido_en.hour != 10] + [pico] * 6
     f = fila(mod.generar_boletin(medidas, DIA), "AQP-03")
-    assert f[1] == "24/24" and f[2] == "64.58" and f[6] == "1"          # (23·50 + 400) / 24
+    assert f[1] == "24/24" and f[2] == "64.58" and f[6] == "1"
 
 
 def test_lecturas_fuera_de_rango_fisico_se_descartan():
@@ -77,7 +78,6 @@ def test_codigo_de_sensor_no_confiable(codigo):
     m = Medicion(codigo, datetime(2026, 12, 3, 8), Decimal("40"), Decimal("20"))
     with pytest.raises(ValueError, match="AQP-NN"):
         mod.generar_boletin(horas("AQP-01", "40") + [m], DIA)
-
 
 
 def test_sensor_con_todas_sus_lecturas_descartadas_aparece():
