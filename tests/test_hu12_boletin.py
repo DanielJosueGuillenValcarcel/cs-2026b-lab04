@@ -79,6 +79,7 @@ def test_codigo_de_sensor_no_confiable(codigo):
         mod.generar_boletin(horas("AQP-01", "40") + [m], DIA)
 
 
+
 def test_sensor_con_todas_sus_lecturas_descartadas_aparece():
     """Agregada en la revisión de T4: el borrador del asistente omitía al sensor (sesion-ia.md, interacción 5)."""
     malas = [Medicion("AQP-08", datetime(2026, 12, 3, h), Decimal("1200"), Decimal("30")) for h in range(3)]
