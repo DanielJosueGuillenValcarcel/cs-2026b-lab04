@@ -1,0 +1,16 @@
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["src/monitoreo/antes", "prototipo", "agentes/trabajo"]
+
+[tool.ruff.lint]
+# E/W estilo, F errores, B errores probables, S seguridad (reglas de Bandit), C90 complejidad, UP sintaxis moderna
+select = ["E", "W", "F", "B", "S", "C90", "UP"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+"calidad/**" = ["S603", "S607", "S314", "E501"]
+"calidad/experimento/test_*" = ["S101"]

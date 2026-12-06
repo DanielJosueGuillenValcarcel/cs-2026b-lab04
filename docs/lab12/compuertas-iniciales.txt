@@ -1,0 +1,72 @@
+$ python calidad/verificar.py <módulo> --pruebas <pruebas>   (código actual, antes de la HU-12)
+
+Compuertas de calidad · airemisti.reportes.resumen
+  [PASA ] Dependencias aprobadas         5 importaciones aprobadas
+  [PASA ] Pruebas                        7 pasan, 0 fallan
+  [PASA ] Cobertura                      100 % (mínimo 85 %)
+  [PASA ] Ruff (estilo y errores)        0 hallazgo(s)
+  [PASA ] Bandit (seguridad)             sin hallazgos
+  [PASA ] Radon (complejidad)            máximo B (CC=8, resumen_diario)
+  [PASA ] Secretos en el código          0 posible(s) secreto(s)
+  Resultado: 7/7 compuertas aprobadas
+
+Compuertas de calidad · airemisti.ingesta.servicio
+  [FALLA] Dependencias aprobadas         no aprobadas: logging
+  [PASA ] Pruebas                        23 pasan, 0 fallan
+  [PASA ] Cobertura                      98 % (mínimo 85 %)
+  [FALLA] Ruff (estilo y errores)        7 hallazgo(s) E741, UP035
+  [PASA ] Bandit (seguridad)             sin hallazgos
+  [PASA ] Radon (complejidad)            máximo B (CC=8, procesar)
+  [PASA ] Secretos en el código          0 posible(s) secreto(s)
+  Resultado: 5/7 compuertas aprobadas
+
+Compuertas de calidad · airemisti.alertas.dominio
+  [PASA ] Dependencias aprobadas         8 importaciones aprobadas
+  [PASA ] Pruebas                        23 pasan, 0 fallan
+  [PASA ] Cobertura                      89 % (mínimo 85 %)
+  [FALLA] Ruff (estilo y errores)        1 hallazgo(s) E741
+  [PASA ] Bandit (seguridad)             sin hallazgos
+  [PASA ] Radon (complejidad)            máximo A (CC=3, Alerta)
+  [PASA ] Secretos en el código          0 posible(s) secreto(s)
+  Resultado: 6/7 compuertas aprobadas
+
+Compuertas de calidad · airemisti.sensores.dominio
+  [PASA ] Dependencias aprobadas         8 importaciones aprobadas
+  [PASA ] Pruebas                        23 pasan, 0 fallan
+  [PASA ] Cobertura                      100 % (mínimo 85 %)
+  [PASA ] Ruff (estilo y errores)        0 hallazgo(s)
+  [PASA ] Bandit (seguridad)             sin hallazgos
+  [PASA ] Radon (complejidad)            máximo A (CC=4, registrar_lectura)
+  [PASA ] Secretos en el código          0 posible(s) secreto(s)
+  Resultado: 7/7 compuertas aprobadas
+
+Compuertas de calidad · monitoreo.servicio
+  [PASA ] Dependencias aprobadas         4 importaciones aprobadas
+  [PASA ] Pruebas                        69 pasan, 0 fallan
+  [PASA ] Cobertura                      99 % (mínimo 85 %)
+  [PASA ] Ruff (estilo y errores)        0 hallazgo(s)
+  [PASA ] Bandit (seguridad)             sin hallazgos
+  [PASA ] Radon (complejidad)            máximo B (CC=6, __init__)
+  [PASA ] Secretos en el código          0 posible(s) secreto(s)
+  Resultado: 7/7 compuertas aprobadas
+
+Compuertas de calidad · monitoreo.generador_explicacion
+  [FALLA] Dependencias aprobadas         no aprobadas: jsonschema, pathlib
+  [PASA ] Pruebas                        48 pasan, 0 fallan
+  [PASA ] Cobertura                      100 % (mínimo 85 %)
+  [PASA ] Ruff (estilo y errores)        0 hallazgo(s)
+  [PASA ] Bandit (seguridad)             sin hallazgos
+  [PASA ] Radon (complejidad)            máximo B (CC=8, _revisar_texto)
+  [PASA ] Secretos en el código          0 posible(s) secreto(s)
+  Resultado: 6/7 compuertas aprobadas
+
+Compuertas de calidad · monitoreo.ia
+  [PASA ] Dependencias aprobadas         3 importaciones aprobadas
+  [PASA ] Pruebas                        48 pasan, 0 fallan
+  [FALLA] Cobertura                      53 % (mínimo 85 %)
+  [FALLA] Ruff (estilo y errores)        2 hallazgo(s) UP037
+  [PASA ] Bandit (seguridad)             sin hallazgos
+  [PASA ] Radon (complejidad)            máximo A (CC=4, NoInventaPM10)
+  [PASA ] Secretos en el código          0 posible(s) secreto(s)
+  Resultado: 5/7 compuertas aprobadas
+
