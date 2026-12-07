@@ -1,0 +1,44 @@
+{
+ "airemisti.reportes.boletin": [
+  {
+   "nombre": "Dependencias aprobadas",
+   "pasa": true,
+   "detalle": "6 importaciones aprobadas"
+  },
+  {
+   "nombre": "Pruebas",
+   "pasa": true,
+   "detalle": "20 pasan, 0 fallan"
+  },
+  {
+   "nombre": "Cobertura",
+   "pasa": true,
+   "detalle": "100 % (mínimo 85 %)"
+  },
+  {
+   "nombre": "Ruff (estilo y errores)",
+   "pasa": true,
+   "detalle": "0 hallazgo(s)"
+  },
+  {
+   "nombre": "Bandit (seguridad)",
+   "pasa": true,
+   "detalle": "sin hallazgos"
+  },
+  {
+   "nombre": "Radon (complejidad)",
+   "pasa": true,
+   "detalle": "máximo B (CC=7, lineas_finales)"
+  },
+  {
+   "nombre": "Secretos en el código",
+   "pasa": true,
+   "detalle": "0 posible(s) secreto(s)"
+  },
+  {
+   "nombre": "Arquitectura (import-linter)",
+   "pasa": true,
+   "detalle": "5 contratos se cumplen"
+  }
+ ]
+}

@@ -53,3 +53,15 @@ source_modules =
     airemisti
 forbidden_modules =
     monitoreo.antes
+
+[importlinter:contract:ff05-reportes]
+name = FF-05 Los reportes no tocan la ingesta, los adaptadores ni procesos del sistema (Lab 12, HU-12)
+type = forbidden
+source_modules =
+    airemisti.reportes
+forbidden_modules =
+    airemisti.ingesta
+    airemisti.alertas.adaptadores
+    paho
+    requests
+    subprocess

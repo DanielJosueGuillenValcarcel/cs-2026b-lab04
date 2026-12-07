@@ -1,0 +1,28 @@
+== Borrador v1 (AQP-04 con una lectura de 1500, AQP-05 con 12 horas y un código con <script>) ==
+# Boletín diario de calidad del aire — Arequipa
+
+**Fecha:** 2026-12-03
+
+**ECA (D.S. N.° 003-2017-MINAM, 24 h):** PM10 ≤ 100 µg/m³ · PM2.5 ≤ 50 µg/m³
+
+| Sensor | N.° mediciones | PM10 prom. (µg/m³) | ECA PM10 | PM2.5 prom. (µg/m³) | ECA PM2.5 |
+|---|---|---|---|---|---|
+| <script>alert(1)</script> | 1 | 40.0 | Cumple | 20.0 | Cumple |
+| AQP-04 | 25 | 117.6 | Excede | 30.4 | Cumple |
+| AQP-05 | 12 | 300.0 | Excede | 30.0 | Cumple |
+
+**Sensores reportados:** 3 · **Excedencias del ECA:** 2
+
+== Versión final con las mismas mediciones, sin el código intruso ==
+# Boletín de calidad del aire — Arequipa, 2026-12-03
+
+| Sensor | Horas con datos | PM10 24 h (µg/m³) | ECA PM10 | PM2.5 24 h (µg/m³) | ECA PM2.5 | Lecturas en alerta | Descartadas |
+|---|---|---|---|---|---|---|---|
+| AQP-04 | 24/24 | 60.00 | CUMPLE | 30.00 | CUMPLE | 0 | 1 |
+| AQP-05 | 12/24 | 300.00 | datos insuficientes | 30.00 | datos insuficientes | 12 | 0 |
+
+Sensores con datos insuficientes: AQP-05.
+Sensores que exceden el ECA de PM10: ninguno.
+
+== Versión final con el código intruso ==
+ValueError: Hay una medición del día con un código de sensor no válido. Use el formato AQP-NN (AQP, guion y dos dígitos, por ejemplo AQP-01) y vuelva a generar el boletín.

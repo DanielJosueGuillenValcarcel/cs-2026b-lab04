@@ -145,8 +145,19 @@ def compuerta_secretos(archivo, **_):
     return Resultado("Secretos en el código", n == 0, f"{n} posible(s) secreto(s)")
 
 
+def compuerta_arquitectura(archivo, **_):
+    """E5 (compuerta nueva): contratos de import-linter del Lab 08, con FF-04 para el módulo de reportes."""
+    r = ejecutar(*herramienta("lint-imports", "importlinter"), "--no-cache", env=dict(os.environ, PYTHONPATH=str(RAIZ / "src"), COLUMNS="300"))
+    rotos = re.findall(r"^(.*) BROKEN$", r.stdout, re.M)
+    sanos = re.findall(r"KEPT$", r.stdout, re.M)
+    if r.returncode == 0:
+        return Resultado("Arquitectura (import-linter)", True, f"{len(sanos)} contratos se cumplen")
+    detalle = "; ".join(x.strip() for x in rotos) or (r.stdout + r.stderr).strip().splitlines()[-1]
+    return Resultado("Arquitectura (import-linter)", False, "contrato roto: " + detalle)
+
+
 COMPUERTAS = [compuerta_dependencias, compuerta_pruebas, compuerta_cobertura, compuerta_ruff, compuerta_bandit,
-              compuerta_radon, compuerta_secretos]
+              compuerta_radon, compuerta_secretos, compuerta_arquitectura]
 
 
 def verificar(modulo: str, pruebas: list[str]) -> list[Resultado]:
