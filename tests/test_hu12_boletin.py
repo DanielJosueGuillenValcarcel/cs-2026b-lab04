@@ -1,4 +1,3 @@
-
 """HU-12: boletín diario de calidad del aire (specs/hu-12/spec.md). Escritas antes del código (T1).
 
 MODULO permite correr las mismas pruebas contra un borrador:  MODULO=borrador_ia.boletin_v0 pytest tests/test_hu12_boletin.py
@@ -46,7 +45,7 @@ def test_mediciones_repetidas_cuentan_una_vez():
     pico = Medicion("AQP-03", datetime(2026, 12, 3, 10), Decimal("400"), Decimal("30"))
     medidas = [m for m in medidas if m.medido_en.hour != 10] + [pico] * 6
     f = fila(mod.generar_boletin(medidas, DIA), "AQP-03")
-    assert f[1] == "24/24" and f[2] == "64.58" and f[6] == "1"
+    assert f[1] == "24/24" and f[2] == "64.58" and f[6] == "1"          # (23·50 + 400) / 24
 
 
 def test_lecturas_fuera_de_rango_fisico_se_descartan():
@@ -85,3 +84,44 @@ def test_sensor_con_todas_sus_lecturas_descartadas_aparece():
     malas = [Medicion("AQP-08", datetime(2026, 12, 3, h), Decimal("1200"), Decimal("30")) for h in range(3)]
     b = mod.generar_boletin(horas("AQP-01", "40") + malas, DIA)
     assert fila(b, "AQP-08") == ["AQP-08", "0/24", "sin dato", "sin dato", "sin dato", "sin dato", "0", "3"]
+
+
+# --- Agregadas en la revisión del Pull Request (docs/lab12/revision-pr.md) ---
+
+def test_pm25_con_pocas_horas_no_se_clasifica():
+    medidas = horas("AQP-09", "40", pm25=None)
+    medidas[5] = Medicion("AQP-09", medidas[5].medido_en, Decimal("90"), Decimal("80"))
+    assert fila(mod.generar_boletin(medidas, DIA), "AQP-09")[4:6] == ["80.00", "datos insuficientes"]
+
+
+def test_se_clasifica_el_mismo_valor_que_se_publica():
+    medidas = horas("AQP-01", "100")
+    medidas[0] = Medicion("AQP-01", medidas[0].medido_en, Decimal("100.096"), Decimal("30"))   # promedio 100.004
+    assert fila(mod.generar_boletin(medidas, DIA), "AQP-01")[2:4] == ["100.00", "CUMPLE"]
+
+
+def test_reenvio_fuera_de_rango_se_descarta_una_vez():
+    mala = Medicion("AQP-04", datetime(2026, 12, 3, 5, 30), Decimal("1500"), Decimal("40"))
+    assert fila(mod.generar_boletin(horas("AQP-04", "60") + [mala] * 3, DIA), "AQP-04")[7] == "1"
+
+
+def test_valores_no_finitos_se_descartan():
+    rara = Medicion("AQP-04", datetime(2026, 12, 3, 5, 30), Decimal("NaN"), Decimal("40"))
+    assert fila(mod.generar_boletin(horas("AQP-04", "60") + [rara], DIA), "AQP-04")[7] == "1"
+
+
+def test_codigo_invalido_de_otro_dia_no_bloquea_el_boletin():
+    otro = Medicion("<b>x</b>", datetime(2026, 12, 2, 8), Decimal("40"), Decimal("20"))
+    assert "| AQP-01 |" in mod.generar_boletin(horas("AQP-01", "40") + [otro], DIA)
+
+
+def test_el_error_no_repite_el_texto_no_confiable():
+    m = Medicion("<script>alert(1)</script>", datetime(2026, 12, 3, 8), Decimal("40"), Decimal("20"))
+    with pytest.raises(ValueError) as error:
+        mod.generar_boletin([m], DIA)
+    assert "<" not in str(error.value) and "script" not in str(error.value)
+
+
+def test_sensores_con_datos_insuficientes_se_listan():
+    b = mod.generar_boletin(horas("AQP-05", "300", n=12) + horas("AQP-01", "40"), DIA)
+    assert "Sensores con datos insuficientes: AQP-05." in b.splitlines()
