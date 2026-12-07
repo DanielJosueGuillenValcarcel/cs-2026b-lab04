@@ -65,12 +65,18 @@ def compuertas(tarea, pruebas_ok):
     return sum([pruebas_ok, ruff, bandit, radon])
 
 
-def preguntar(texto, entrada=input):
+def preguntar(texto, entrada=input, si_no=False):
     while True:
         valor = entrada(texto).strip().lower()
-        if valor.isdigit() or valor in ("s", "n"):
+        if (si_no and valor in ("s", "n")) or (not si_no and valor.isdigit()):
             return valor
-        print("  Responda con un número (o s / n).")
+        print("  Responda s o n." if si_no else "  Responda con un número (0 si ninguno).")
+
+
+def numero(valor) -> int:
+    """Mediciones guardadas antes de validar bien: "n" (no) en una pregunta de cantidad se lee como 0."""
+    valor = str(valor).strip().lower()
+    return int(valor) if valor.isdigit() else 0
 
 
 def terminar(tarea, entrada=input):
@@ -83,7 +89,7 @@ def terminar(tarea, entrada=input):
     print(f"Tiempo: {minutos} min | pruebas: {pasan}/{total} | compuertas: {aprobadas}/4 (pruebas, ruff, bandit, radon)")
     iteraciones = "0" if estado["modo"] == "sin-ia" else preguntar("¿Cuántas veces le pidió algo a la IA? ", entrada)
     defectos = preguntar("¿Cuántos defectos encontró al revisar su código (o el de la IA)? ", entrada)
-    comprende = preguntar("¿Puede explicar cada línea del código? (s/n) ", entrada)
+    comprende = preguntar("¿Puede explicar cada línea del código? (s/n) ", entrada, si_no=True)
     fila = dict(zip(COLUMNAS, [estado["integrante"], tarea, estado["modo"], minutos, iteraciones, f"{pasan}/{total}",
                               f"{aprobadas}/4", defectos, "sí" if comprende == "s" else "no"], strict=True))
     EVIDENCIA.mkdir(parents=True, exist_ok=True)
@@ -98,6 +104,8 @@ def terminar(tarea, entrada=input):
 def leer():
     """Junta las mediciones de todos los integrantes y reescribe experimento.csv (nadie lo edita a mano)."""
     filas = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(EVIDENCIA.glob("*.json"))]
+    for f in filas:
+        f["iteraciones_ia"], f["defectos_en_revision"] = numero(f["iteraciones_ia"]), numero(f["defectos_en_revision"])
     with open(CSV, "w", newline="", encoding="utf-8") as f:
         escritor = csv.DictWriter(f, fieldnames=COLUMNAS)
         escritor.writeheader()
@@ -112,7 +120,7 @@ def informe():
         raise SystemExit("Faltan filas: se necesita al menos una tarea con IA y una sin IA.")
     t = {m: mean(float(f["minutos"]) for f in fs) for m, fs in por_modo.items()}
     c = {m: mean(int(f["compuertas_primer_intento"].split("/")[0]) for f in fs) for m, fs in por_modo.items()}
-    d = {m: sum(int(f["defectos_en_revision"]) for f in fs) for m, fs in por_modo.items()}
+    d = {m: sum(numero(f["defectos_en_revision"]) for f in fs) for m, fs in por_modo.items()}
     cambio = (t["con-ia"] - t["sin-ia"]) / max(t["sin-ia"], 0.1) * 100
     comprende = sum(f["comprende_todo"] == "sí" for f in por_modo["con-ia"])
     tabla = ["| Integrante | Tarea | Modo | Minutos | Iteraciones con IA | Pruebas (1.er intento) | Compuertas (1.er intento) "

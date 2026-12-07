@@ -1,3 +1,3 @@
 integrante,tarea,modo,minutos,iteraciones_ia,pruebas_primer_intento,compuertas_primer_intento,defectos_en_revision,comprende_todo
 daniel,T-A,sin-ia,0.7,0,0/4,3/4,0,sí
-daniel,T-B,con-ia,0.3,4,0/4,3/4,n,sí
+daniel,T-B,con-ia,0.3,4,0/4,3/4,0,sí

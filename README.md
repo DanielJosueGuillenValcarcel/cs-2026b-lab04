@@ -479,7 +479,7 @@ python mcp/cliente/auditar.py mcp/servidor_mcp/airemisti_mcp.py mcp/terceros/cli
 
 ### Resultado del experimento de productividad
 <!-- experimento:inicio -->
-Pendiente: se completa con `python calidad/cronometro.py informe`.
+Con IA, 57 % más rápido en promedio (0.3 frente a 0.7 min); compuertas en el primer intento 3.0/4 con IA y 3.0/4 sin IA (2 tareas, diseño cruzado). Análisis y limitaciones: [docs/lab12/experimento.md](docs/lab12/experimento.md).
 <!-- experimento:fin -->
 
 ```bash
