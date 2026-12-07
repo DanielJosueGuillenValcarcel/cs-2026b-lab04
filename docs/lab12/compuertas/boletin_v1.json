@@ -1,0 +1,44 @@
+{
+ "borrador_ia.boletin_v1": [
+  {
+   "nombre": "Dependencias aprobadas",
+   "pasa": false,
+   "detalle": "no aprobadas: gzip, pathlib, shutil"
+  },
+  {
+   "nombre": "Pruebas",
+   "pasa": false,
+   "detalle": "0 pasan, 20 fallan"
+  },
+  {
+   "nombre": "Cobertura",
+   "pasa": true,
+   "detalle": "98 % (mínimo 85 %)"
+  },
+  {
+   "nombre": "Ruff (estilo y errores)",
+   "pasa": false,
+   "detalle": "1 hallazgo(s) F541"
+  },
+  {
+   "nombre": "Bandit (seguridad)",
+   "pasa": true,
+   "detalle": "sin hallazgos"
+  },
+  {
+   "nombre": "Radon (complejidad)",
+   "pasa": true,
+   "detalle": "máximo A (CC=5, generar_boletin)"
+  },
+  {
+   "nombre": "Secretos en el código",
+   "pasa": true,
+   "detalle": "0 posible(s) secreto(s)"
+  },
+  {
+   "nombre": "Arquitectura (import-linter)",
+   "pasa": true,
+   "detalle": "5 contratos se cumplen"
+  }
+ ]
+}
