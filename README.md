@@ -69,6 +69,7 @@ flowchart TB
 - [ADR-008: Credenciales por sensor y ACL con patrón](docs/architecture/adr/008-credenciales-por-sensor-y-acl-con-patron.md)
 - [ADR-010: Arquitectura del sistema agéntico para corregir issues](docs/architecture/adr/010-sistema-agentico.md)
 - [ADR-011: Exposición del sistema mediante MCP](docs/architecture/adr/011-servidor-mcp.md)
+- [ADR-012: Política de uso de IA en el desarrollo](docs/architecture/adr/012-uso-de-ia.md)
 
 ## Diseño UML (Lab 05)
 Diseño detallado de la historia crítica [HU-03: ingesta de una lectura y emisión de alerta](docs/design/historia.md), coherente con el ADR-001.
@@ -460,6 +461,42 @@ python mcp/cliente/auditar.py mcp/servidor_mcp/airemisti_mcp.py mcp/terceros/cli
 ```
 
 **Reto B (MRTR):** [`reto/confirmar_mcp.py`](agentes/mcp/reto/confirmar_mcp.py) hace que la escritura pida confirmación al usuario con un resultado `input_required` antes de crear el archivo; si el usuario rechaza, no se escribe nada (`test_reto_confirmacion.py`, tráfico en `trazas/reto-mrtr.jsonl`).
+
+## Desarrollo asistido por IA (Lab 12)
+
+**Asistente usado:** Claude Code (modelo Claude) en modo agente. Contexto persistente en [`AGENTS.md`](AGENTS.md) (y [`CLAUDE.md`](CLAUDE.md), que remite a él); comandos del equipo en [`.claude/commands/`](.claude/commands/) y su versión para Copilot en [`.github/prompts/`](.github/prompts/). Política del equipo: [ADR-012](docs/architecture/adr/012-uso-de-ia.md).
+
+**Historia construida:** HU-12, boletín diario de calidad del aire ([spec](specs/hu-12/spec.md), [plan](specs/hu-12/plan.md), [tareas](specs/hu-12/tasks.md)) en [`src/airemisti/reportes/boletin.py`](src/airemisti/reportes/boletin.py). Reutiliza `resumen_diario`, `PM_MAXIMO_FISICO` y `ECA`; descarta lecturas fuera de rango físico, no clasifica con menos de 18 de 24 horas y rechaza códigos de sensor que no sean `AQP-NN`.
+
+### Flujo seguido
+1. **Contexto y compuertas:** `AGENTS.md`, [`calidad/verificar.py`](calidad/verificar.py) con 8 compuertas y la CI [`calidad.yml`](.github/workflows/calidad.yml).
+2. **Especificación:** borrador del asistente revisado por el equipo (6 escenarios Gherkin, uno de seguridad).
+3. **TDD:** el equipo escribió las pruebas (rojo) y el asistente implementó T2 a T4 con `/implementar-tarea`, un commit por tarea ([sesión](docs/lab12/sesion-ia.md)).
+4. **Revisión del PR:** revisión automática y humana comparadas; 7 pruebas nuevas y sus correcciones ([revision-pr.md](docs/lab12/revision-pr.md)).
+5. **Compuertas frente a un borrador sin revisar** y compuerta nueva de arquitectura FF-05 ([compuertas.md](docs/lab12/compuertas.md)).
+
+![Compuertas de la HU-12](docs/lab12/compuertas/compuertas-hu12.png)
+
+### Resultado del experimento de productividad
+<!-- experimento:inicio -->
+Pendiente: se completa con `python calidad/cronometro.py informe`.
+<!-- experimento:fin -->
+
+```bash
+pip install pytest pytest-cov ruff bandit radon import-linter
+python calidad/verificar.py --todos                                     # lo que corre la CI
+python calidad/verificar.py borrador_ia.boletin_v0 --pruebas tests/test_hu12_boletin.py   # el borrador sin revisar
+python -m pytest -q tests/test_hu12_boletin.py                          # 20 pruebas de la HU-12
+```
+
+| Documento | Contenido |
+|---|---|
+| [Sesión con la IA](docs/lab12/sesion-ia.md) | E3: prompts, respuestas y decisiones por tarea |
+| [Revisión del PR](docs/lab12/revision-pr.md) | E4: IA frente a humano |
+| [Compuertas](docs/lab12/compuertas.md) | E5: borrador frente a versión final y compuerta nueva |
+| [Experimento](docs/lab12/experimento.md) | E6: con IA y sin IA, frente a DORA y METR |
+| [Bitácora](docs/lab12/bitacora-ia.md) | E7: 7 interacciones y los errores detectados |
+| [Reto B](docs/lab12/reto-nueva-historia.md) | Comando `/nueva-historia` y la HU-13 generada con él |
 
 ## Reflexión sobre el uso de la IA
 La IA aceleró la exploración: en minutos generó tres alternativas, los borradores de los diagramas y de los ADR, y su papel de "abogado del diablo" nos mostró riesgos que no habíamos considerado, como la pérdida de mensajes si el broker se reinicia.

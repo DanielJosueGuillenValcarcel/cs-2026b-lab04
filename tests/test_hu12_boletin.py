@@ -86,6 +86,7 @@ def test_sensor_con_todas_sus_lecturas_descartadas_aparece():
     assert fila(b, "AQP-08") == ["AQP-08", "0/24", "sin dato", "sin dato", "sin dato", "sin dato", "0", "3"]
 
 
+
 # --- Agregadas en la revisión del Pull Request (docs/lab12/revision-pr.md) ---
 
 def test_pm25_con_pocas_horas_no_se_clasifica():
@@ -125,3 +126,4 @@ def test_el_error_no_repite_el_texto_no_confiable():
 def test_sensores_con_datos_insuficientes_se_listan():
     b = mod.generar_boletin(horas("AQP-05", "300", n=12) + horas("AQP-01", "40"), DIA)
     assert "Sensores con datos insuficientes: AQP-05." in b.splitlines()
+
