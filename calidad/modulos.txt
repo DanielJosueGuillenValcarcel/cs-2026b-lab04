@@ -1,2 +1,3 @@
 # Módulo                      Pruebas que lo cubren          (lo que verifica la CI con --todos)
 airemisti.reportes.resumen    tests/test_issue_01.py tests/test_issue_02.py tests/test_issue_03.py
+airemisti.reportes.boletin    tests/test_hu12_boletin.py
