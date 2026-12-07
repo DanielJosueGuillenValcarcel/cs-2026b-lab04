@@ -1,0 +1,20 @@
+name: Compuertas de calidad
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar herramientas de calidad
+        run: pip install pytest pytest-cov ruff bandit radon import-linter jsonschema pyyaml
+      - name: Pruebas del proyecto
+        run: python -m pytest -q tests --ignore=tests/test_fitness.py
+      - name: Compuertas de calidad (calidad/modulos.txt)
+        run: python calidad/verificar.py --todos

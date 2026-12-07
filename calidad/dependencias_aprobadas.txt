@@ -1,0 +1,27 @@
+# Importaciones permitidas en el código de producción (src/). Una por línea.
+# Antes de agregar una: verificar en pypi.org que el paquete existe, quién lo mantiene y su licencia
+# (riesgo de dependencias inventadas o "slopsquatting"). Se aprueba en un Pull Request revisado.
+
+# Biblioteca estándar
+__future__
+abc
+collections
+csv
+dataclasses
+datetime
+decimal
+enum
+functools
+html
+io
+itertools
+json
+math
+re
+statistics
+typing
+uuid
+
+# Paquetes del propio proyecto
+airemisti
+monitoreo
