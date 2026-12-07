@@ -1,10 +1,12 @@
 __pycache__/
 .pytest_cache/
 .import_linter_cache/
-reportes/
+/reportes/
 prompts/**/resultados.json
 prompts/**/resultados.html
 agentes/trabajo/
 .coverage
 coverage.json
 .ruff_cache/
+calidad/experimento/.en_curso.json
+boletines/

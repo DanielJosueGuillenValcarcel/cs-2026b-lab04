@@ -1,0 +1,11 @@
+{
+ "integrante": "daniel",
+ "tarea": "T-B",
+ "modo": "con-ia",
+ "minutos": 0.3,
+ "iteraciones_ia": "4",
+ "pruebas_primer_intento": "0/4",
+ "compuertas_primer_intento": "3/4",
+ "defectos_en_revision": "n",
+ "comprende_todo": "sí"
+}
