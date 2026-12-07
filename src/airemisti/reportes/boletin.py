@@ -78,8 +78,47 @@ def resumir(validas: list[Medicion], dia: date) -> dict[str, dict]:
     return resumen
 
 
+SIN_LECTURAS_VALIDAS = {"lecturas": 0, "pm10_promedio": None, "pm25_promedio": None, "lecturas_en_alerta": 0,
+                        "horas_con_datos": 0, "eca_pm10": "sin dato", "eca_pm25": "sin dato"}
+
+
+ENCABEZADO = (
+    "| Sensor | Horas con datos | PM10 24 h (µg/m³) | ECA PM10 | PM2.5 24 h (µg/m³) | ECA PM2.5 "
+    "| Lecturas en alerta | Descartadas |\n"
+    "|---|---|---|---|---|---|---|---|"
+)
+
+
+def formatear_valor(valor: Decimal | None) -> str:
+    """Promedio con 2 decimales; si falta (sin canal de PM2.5), "sin dato" y nunca 0."""
+    return "sin dato" if valor is None else f"{valor:.2f}"
+
+
+def fila_sensor(sensor: str, datos: dict, descartadas: int) -> str:
+    celdas = [
+        sensor,
+        f"{datos['horas_con_datos']}/24",
+        formatear_valor(datos["pm10_promedio"]),
+        datos["eca_pm10"],
+        formatear_valor(datos["pm25_promedio"]),
+        datos["eca_pm25"],
+        str(datos["lecturas_en_alerta"]),
+        str(descartadas),
+    ]
+    return "| " + " | ".join(celdas) + " |"
+
+
 def generar_boletin(mediciones: list[Medicion], dia: date) -> str:
-    """Mínima para T3: valida, separa y resume las lecturas. El Markdown (T4) queda pendiente."""
-    validas, _ = separar_lecturas(mediciones, dia)
-    resumir(validas, dia)
-    raise NotImplementedError("HU-12 T4: Markdown del boletín pendiente")
+    """Boletín diario en Markdown, listo para que quien llama lo publique."""
+    validas, descartadas = separar_lecturas(mediciones, dia)
+    resumen = resumir(validas, dia)
+    for sensor in descartadas.keys() - resumen.keys():  # todas sus lecturas fuera de rango: igual se informa
+        resumen[sensor] = dict(SIN_LECTURAS_VALIDAS)
+    resumen = dict(sorted(resumen.items()))
+    titulo = f"# Boletín de calidad del aire — Arequipa, {dia.isoformat()}"
+    if not resumen:
+        return f"{titulo}\n\nNo hay mediciones para el {dia.isoformat()}."
+    filas = [fila_sensor(s, d, descartadas.get(s, 0)) for s, d in resumen.items()]
+    exceden = [s for s, d in resumen.items() if d["eca_pm10"] == "EXCEDE"]
+    final = ", ".join(exceden) if exceden else "ninguno"
+    return "\n".join([titulo, "", ENCABEZADO, *filas, "", f"Sensores que exceden el ECA de PM10: {final}."])
