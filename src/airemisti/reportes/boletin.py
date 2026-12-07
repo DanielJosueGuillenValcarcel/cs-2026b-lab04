@@ -9,9 +9,13 @@ from datetime import date
 from decimal import Decimal
 
 from airemisti.lecturas.dominio import PM_MAXIMO_FISICO
-from airemisti.reportes.resumen import Medicion, sin_duplicados
+from airemisti.reportes.resumen import Medicion, resumen_diario, sin_duplicados
+from monitoreo.indices import ECA
 
 CODIGO_SENSOR = re.compile(r"AQP-[0-9]{2}")
+HORAS_MINIMAS = 18
+ECA_PM10 = Decimal(str(ECA.pm10_limite))
+ECA_PM25 = Decimal(str(ECA.pm25_limite))
 
 
 def validar_codigo(sensor: object) -> str:
@@ -50,7 +54,32 @@ def separar_lecturas(mediciones: list[Medicion], dia: date) -> tuple[list[Medici
     return validas, descartadas
 
 
+def clasificar_eca(valor: Decimal | None, limite: Decimal, horas: int) -> str:
+    """CUMPLE o EXCEDE solo con 18 horas o más de datos válidos; sin canal, "sin dato"."""
+    if valor is None:
+        return "sin dato"
+    if horas < HORAS_MINIMAS:
+        return "datos insuficientes"
+    return "EXCEDE" if valor > limite else "CUMPLE"
+
+
+def resumir(validas: list[Medicion], dia: date) -> dict[str, dict]:
+    """Por sensor: el resumen diario más las horas con datos y la clasificación frente al ECA de 24 h."""
+    horas_por_sensor: dict[str, set[int]] = {}
+    for m in validas:
+        if m.medido_en.date() == dia:
+            horas_por_sensor.setdefault(m.sensor, set()).add(m.medido_en.hour)
+    resumen = resumen_diario(validas, dia)
+    for sensor, datos in resumen.items():
+        horas = len(horas_por_sensor[sensor])
+        datos["horas_con_datos"] = horas
+        datos["eca_pm10"] = clasificar_eca(datos["pm10_promedio"], ECA_PM10, horas)
+        datos["eca_pm25"] = clasificar_eca(datos["pm25_promedio"], ECA_PM25, horas)
+    return resumen
+
+
 def generar_boletin(mediciones: list[Medicion], dia: date) -> str:
-    """Mínima para T2: valida y separa las lecturas. El resumen (T3) y el Markdown (T4) quedan pendientes."""
-    separar_lecturas(mediciones, dia)
-    raise NotImplementedError("HU-12 T3 y T4: resumen y Markdown del boletín pendientes")
+    """Mínima para T3: valida, separa y resume las lecturas. El Markdown (T4) queda pendiente."""
+    validas, _ = separar_lecturas(mediciones, dia)
+    resumir(validas, dia)
+    raise NotImplementedError("HU-12 T4: Markdown del boletín pendiente")
