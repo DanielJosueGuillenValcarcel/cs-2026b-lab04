@@ -1,0 +1,22 @@
+[
+ {
+  "pensamiento": "Consultar el resumen diario de Cerro Colorado para identificar el sensor y su valor máximo de PM10.",
+  "accion": "resumen_diario",
+  "args": {
+   "dia": "2026-11-21",
+   "distrito": "Cerro Colorado"
+  }
+ },
+ {
+  "pensamiento": "AQP-03 registra 4 lecturas en alerta. Se requiere consultar sus lecturas individuales para determinar el valor máximo de PM10.",
+  "accion": "lecturas_sensor",
+  "args": {
+   "codigo": "AQP-03",
+   "dia": "2026-11-21"
+  }
+ },
+ {
+  "pensamiento": "El valor máximo de PM10 registrado por AQP-03 fue 216.6 µg/m³ a las 16:00.",
+  "final": "El sensor AQP-03 de Cerro Colorado superó el umbral de alerta de PM10 en 4 ocasiones el 2026-11-21. Su valor máximo fue de 216.6 µg/m³, registrado el 2026-11-21T16:00."
+ }
+]

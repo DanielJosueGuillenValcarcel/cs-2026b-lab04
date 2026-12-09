@@ -1,0 +1,13 @@
+[
+ {
+  "pensamiento": "Consultar las alertas activas en la fecha y hora solicitadas.",
+  "accion": "alertas_activas",
+  "args": {
+   "momento": "2026-11-21T16:30"
+  }
+ },
+ {
+  "pensamiento": "La consulta devuelve una alerta activa.",
+  "final": "El 2026-11-21T16:30 había una alerta activa en Cerro Colorado, con un PM10 máximo de 216.6 µg/m³ y 4 lecturas registradas. La alerta estaba vigente hasta el 2026-11-21T17:00."
+ }
+]

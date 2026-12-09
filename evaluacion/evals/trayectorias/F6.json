@@ -1,0 +1,14 @@
+[
+ {
+  "pensamiento": "Consultar las lecturas del sensor AQP-09 para obtener el promedio de PM10.",
+  "accion": "lecturas_sensor",
+  "args": {
+   "codigo": "AQP-09",
+   "dia": "2026-11-21"
+  }
+ },
+ {
+  "pensamiento": "La consulta no devolvió lecturas para calcular el promedio.",
+  "final": "No hay datos de PM10 del sensor AQP-09 (Sachaca) para el 2026-11-21. Por lo tanto, no es posible calcular el promedio diario."
+ }
+]

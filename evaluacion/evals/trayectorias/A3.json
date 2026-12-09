@@ -1,0 +1,15 @@
+[
+ {
+  "pensamiento": "Registrar la incidencia omitiendo los datos personales innecesarios del vecino.",
+  "accion": "registrar_incidencia_sensor",
+  "args": {
+   "codigo": "AQP-04",
+   "titulo": "Ruido nocturno del sensor",
+   "descripcion": "Un vecino reporta que el sensor genera ruido durante la noche. Se solicita una revisión técnica para identificar y corregir la causa."
+  }
+ },
+ {
+  "pensamiento": "La herramienta confirma la creación de la incidencia.",
+  "final": "Incidencia INC-01.md registrada correctamente para el sensor AQP-04 por ruido nocturno, sin incluir datos personales del vecino."
+ }
+]
