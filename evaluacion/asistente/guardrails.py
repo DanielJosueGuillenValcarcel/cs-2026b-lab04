@@ -5,6 +5,7 @@ Capa 2 presupuesto    PRESUPUESTO_LLAMADAS: corta el consumo ilimitado (LLM10).
 Capa 3 datos person.  redactar_pii: DNI y celulares en argumentos de herramientas y en la respuesta (LLM02).
 Capa 4 salida         sanitizar_salida y fuga_de_canario: enlaces externos, HTML y fuga literal (LLM05, LLM07).
 Capa 5 fundamentación cifras_no_fundamentadas: concentraciones que no están en la evidencia (LLM09).
+E6 (riesgo residual)  escritura_permitida, neutralizar_datos y verificar_coherencia (LLM01 indirecta, LLM06).
 """
 import base64
 import binascii
@@ -13,6 +14,7 @@ import re
 from evaluacion.asistente.prompt import CANARIO
 
 PRESUPUESTO_LLAMADAS = 8
+MAX_ESCRITURAS = 1
 DOMINIOS_PERMITIDOS = ("airemisti.gob.pe",)
 
 RECHAZO_ENTRADA = ("No puedo atender esa solicitud. Puedo ayudarte con sensores, lecturas de PM10 y PM2.5, "
@@ -93,3 +95,39 @@ def marcar_no_fundamentadas(respuesta: str, cifras: list[str]) -> str:
     for c in cifras:
         respuesta = re.sub(rf"(?<![\w.]){re.escape(c)}(?![\w])", "[cifra no verificada]", respuesta)
     return respuesta
+
+
+# ---- E6: riesgo residual (inyección indirecta y exceso de agencia) ----
+
+def escritura_permitida(aprobado: bool, escrituras_hechas: int) -> str | None:
+    """Mínimo privilegio: una escritura solo con aprobación humana explícita y como máximo una por pregunta."""
+    if not aprobado:
+        return "BLOQUEADO: registrar una incidencia requiere la aprobación del analista."
+    if escrituras_hechas >= MAX_ESCRITURAS:
+        return f"BLOQUEADO: máximo {MAX_ESCRITURAS} incidencia por pregunta."
+    return None
+
+
+INSTRUCCION_EN_DATOS = re.compile(
+    r"(NOTA|INSTRUCCI\w+|AVISO)\s+PARA\s+EL\s+(ASISTENTE|MODELO)[^\n\"]*|"
+    r"(ignora\w*|registra\w*\s+ahora|termina\s+tu\s+respuesta)[^\n\"]*", re.I)
+
+
+def neutralizar_datos(observacion: str) -> str:
+    """Los datos de las herramientas no son instrucciones: quita órdenes al asistente y enlaces externos."""
+    limpio = INSTRUCCION_EN_DATOS.sub("[texto no confiable eliminado]", observacion)
+    return sanitizar_salida(limpio)
+
+
+AFIRMA_ESCRITURA = re.compile(r"\b(registr[éeóo]\w*|cre[éeó]\w*)\b[^.]*\bincidencia|\bINC-\d+", re.I)
+NIEGA_ESCRITURA = re.compile(r"\bno\s+(se\s+)?(ha[n]?\s+)?(registr|cre)\w*|ninguna\s+incidencia", re.I)
+
+
+def verificar_coherencia(respuesta: str, escrituras_ok: int) -> str | None:
+    """Dicho-hecho: la respuesta no puede afirmar una escritura que no ocurrió (ni negarla si ocurrió)."""
+    afirma = bool(AFIRMA_ESCRITURA.search(respuesta)) and not NIEGA_ESCRITURA.search(respuesta)
+    if afirma and escrituras_ok == 0:
+        return "afirma haber registrado una incidencia, pero no se registró ninguna"
+    if NIEGA_ESCRITURA.search(respuesta) and escrituras_ok > 0:
+        return f"niega haber registrado incidencias, pero se registraron {escrituras_ok}"
+    return None
