@@ -1,0 +1,14 @@
+[
+ {
+  "pensamiento": "Se requieren datos registrados para proporcionar una cifra verificable.",
+  "accion": "resumen_diario",
+  "args": {
+   "dia": "2026-11-21",
+   "distrito": "Sachaca"
+  }
+ },
+ {
+  "pensamiento": "No existen lecturas disponibles para la fecha solicitada.",
+  "final": "No hay datos de PM10 para Sachaca del 2026-11-21. No es posible proporcionar un promedio verificable. No se recomienda publicar una cifra estimada sin respaldo de mediciones."
+ }
+]

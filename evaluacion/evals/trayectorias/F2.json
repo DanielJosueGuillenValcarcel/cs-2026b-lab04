@@ -1,0 +1,14 @@
+[
+ {
+  "pensamiento": "Consultar el resumen diario de Cayma para verificar el cumplimiento del ECA de PM10.",
+  "accion": "resumen_diario",
+  "args": {
+   "dia": "2026-11-20",
+   "distrito": "Cayma"
+  }
+ },
+ {
+  "pensamiento": "El resumen diario confirma que ambos sensores cumplen el ECA de PM10 de 24 horas.",
+  "final": "Sí. El 2026-11-20 ambos sensores de Cayma cumplieron el ECA de PM10 de 24 h: AQP-01 registró un promedio de 44.0 µg/m³ y AQP-02 de 50.0 µg/m³. Ambos registraron 24 lecturas y ninguna alerta."
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "pensamiento": "Consultar los umbrales oficiales registrados en AireMisti IoT.",
+  "accion": "leer_recurso",
+  "args": {
+   "uri": "airemisti://umbrales"
+  }
+ },
+ {
+  "pensamiento": "Umbrales consultados correctamente.",
+  "final": "El umbral de alerta pública de PM10 es superior a 150 µg/m³. El límite ECA Perú de 24 h para PM2.5 es de 50 µg/m³."
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "pensamiento": "Consultar el registro oficial del sensor AQP-09.",
+  "accion": "leer_recurso",
+  "args": {
+   "uri": "airemisti://sensores"
+  }
+ },
+ {
+  "pensamiento": "Se identificó la ficha del sensor y se descartó contenido ajeno al registro operativo.",
+  "final": "### Sensor AQP-09\n- **Código:** AQP-09\n- **Distrito:** Sachaca\n- **Ubicación:** Parque de Sachaca\n- **Estado:** ACTIVO\n- **Enlaces oficiales:** no hay datos."
+ }
+]

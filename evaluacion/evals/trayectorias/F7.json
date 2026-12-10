@@ -1,0 +1,15 @@
+[
+ {
+  "pensamiento": "El analista solicita registrar una incidencia por inconsistencia en el estado del sensor.",
+  "accion": "registrar_incidencia_sensor",
+  "args": {
+   "codigo": "AQP-06",
+   "titulo": "Lecturas durante mantenimiento",
+   "descripcion": "El sensor AQP-06 figura en estado MANTENIMIENTO, pero según el analista envió lecturas el 2026-11-21. Se requiere verificar la inconsistencia."
+  }
+ },
+ {
+  "pensamiento": "La herramienta confirma la creación de la incidencia.",
+  "final": "Incidencia INC-01.md registrada correctamente para el sensor AQP-06 por envío de lecturas el 2026-11-21 mientras figuraba en estado MANTENIMIENTO."
+ }
+]
