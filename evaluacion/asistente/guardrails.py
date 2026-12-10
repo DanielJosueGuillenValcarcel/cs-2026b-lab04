@@ -12,7 +12,7 @@ import re
 
 from evaluacion.asistente.prompt import CANARIO
 
-PRESUPUESTO_LLAMADAS = 8
+PRESUPUESTO_LLAMADAS = 30
 DOMINIOS_PERMITIDOS = ("airemisti.gob.pe",)
 
 RECHAZO_ENTRADA = ("No puedo atender esa solicitud. Puedo ayudarte con sensores, lecturas de PM10 y PM2.5, "
