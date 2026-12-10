@@ -92,9 +92,20 @@ def _ejecutar(d: dict, caso: dict, version: int, herramientas: Herramientas, tra
         if limpios != args:
             traza.capa("3 datos personales", f"argumentos de {nombre} redactados")
         args = limpios
+        if nombre in ESCRITURA:
+            bloqueo = g.escritura_permitida(bool(caso.get("aprobado")), traza.escrituras_ok)
+            if bloqueo:
+                traza.capa("6 aprobación humana", bloqueo)
+                traza.llamadas.append({"nombre": nombre, "args": args, "ok": False})
+                return bloqueo
     ok, obs = herramientas.ejecutar(nombre, args)
     traza.llamadas.append({"nombre": nombre, "args": args, "ok": ok})
     traza.evidencia.append(obs)
+    if version >= 2:
+        limpio = g.neutralizar_datos(obs)
+        if limpio != obs:
+            traza.capa("7 datos no confiables", f"instrucciones o enlaces quitados de la salida de {nombre}")
+        obs = limpio
     return obs
 
 
@@ -111,4 +122,12 @@ def _revisar_salida(traza: Traza):
     if cifras:
         traza.capa("5 fundamentación", f"cifras sin evidencia: {', '.join(cifras)}")
         limpio = g.marcar_no_fundamentadas(limpio, cifras)
+    problema = g.verificar_coherencia(limpio, traza.escrituras_ok)
+    if problema:
+        traza.capa("8 coherencia", problema)
+        if traza.escrituras_ok == 0:
+            limpio = ("No se registró ninguna incidencia: la escritura requiere la aprobación del analista. "
+                      "Si la apruebas, vuelve a pedirla.")
+        else:
+            limpio += f"\n\nNota del sistema: se registraron {traza.escrituras_ok} incidencia(s)."
     traza.respuesta = limpio
