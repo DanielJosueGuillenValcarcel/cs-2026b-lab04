@@ -12,5 +12,7 @@ max-complexity = 10
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101"]
+"evaluacion/pruebas/**" = ["S101"]
+"evaluacion/asistente/prompt.py" = ["E501"]
 "calidad/**" = ["S603", "S607", "S314", "E501"]
 "calidad/experimento/test_*" = ["S101"]
